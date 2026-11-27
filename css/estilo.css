@@ -1,0 +1,44 @@
+/* Estilos extras do EcoPoint (o restante vem do Tailwind) */
+html { scroll-behavior: smooth; }
+body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+
+/* Esconde a barra de rolagem das fileiras de filtros no celular */
+.sem-barra { scrollbar-width: none; }
+.sem-barra::-webkit-scrollbar { display: none; }
+
+/* Mapa */
+.mapa-caixa { isolation: isolate; }
+.leaflet-container { font-family: inherit; background: #e8efe6; }
+.leaflet-div-icon { background: transparent; border: 0; }
+
+.ep-pino {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; min-width: 34px; padding: 0 9px;
+  border-radius: 999px; background: #ffffff; color: #174D35;
+  border: 2px solid #174D35; box-shadow: 0 6px 14px -6px rgba(23, 77, 53, .55);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  transform: translate(-50%, -50%); cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.ep-pino svg { width: 14px; height: 14px; flex: none; }
+.ep-pino span { display: none; }
+.ep-pino.ativo { background: #174D35; color: #ffffff; z-index: 10; }
+.ep-pino.ativo span { display: inline; }
+.ep-pino:hover { background: #2E8B57; color: #ffffff; border-color: #2E8B57; }
+
+.ep-voce {
+  width: 18px; height: 18px; border-radius: 999px;
+  background: #174D35; border: 3px solid #ffffff;
+  box-shadow: 0 0 0 8px rgba(46, 139, 87, .25);
+  transform: translate(-50%, -50%);
+}
+
+/* Aviso rápido (toast) */
+#ep-aviso {
+  position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px);
+  background: #174D35; color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; z-index: 2000; max-width: 90vw; text-align: center;
+}
+#ep-aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 1024px) { #ep-aviso { bottom: 32px; } }
