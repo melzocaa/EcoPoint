@@ -1,27 +1,24 @@
-import { defineConfig } from "vite";
-import { resolve } from "node:path";
-import { readdirSync } from "node:fs";
-import tailwindcss from "tailwindcss";
-import autoprefixer from "autoprefixer";
-
-// Cada .html dentro de src/ vira uma página do app
-const paginas = Object.fromEntries(
-  readdirSync("src")
-    .filter((arquivo) => arquivo.endsWith(".html"))
-    .map((arquivo) => [arquivo.replace(".html", ""), resolve("src", arquivo)])
-);
+import { defineConfig } from 'vite';
+import { resolve } from 'path';
 
 export default defineConfig({
-  root: "src",
-  publicDir: "../public", // imagens (img/...) são copiadas como estão
-  base: "./", // caminhos relativos: funcionam dentro do APK
-  css: {
-    postcss: { plugins: [tailwindcss(resolve("tailwind.config.js")), autoprefixer()] },
-  },
+  root: 'src',
+  publicDir: '../public',
+  base: './',
   build: {
-    outDir: "../dist", // é a pasta que o Capacitor copia para o Android (webDir)
+    outDir: '../dist',
     emptyOutDir: true,
-    rollupOptions: { input: paginas },
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'src/index.html'),
+        detalhes: resolve(__dirname, 'src/detalhes.html'),
+        favoritos: resolve(__dirname, 'src/favoritos.html'),
+        login: resolve(__dirname, 'src/login.html'),
+        mapa: resolve(__dirname, 'src/mapa.html'),
+        perfil: resolve(__dirname, 'src/perfil.html'),
+        reciclagem: resolve(__dirname, 'src/reciclagem.html'),
+        sobre: resolve(__dirname, 'src/sobre.html'),
+      },
+    },
   },
-  server: { port: 5173 },
 });
