@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perfil — EcoPoint</title>
+    <meta name="description" content="Seus dados, pontos favoritos e preferências no EcoPoint." />
+    <meta property="og:title" content="Perfil — EcoPoint" />
+    <meta property="og:description" content="Seus dados, pontos favoritos e preferências no EcoPoint." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body class="bg-creme text-tinta antialiased" data-pagina="perfil" data-titulo="Perfil do Usuário">
+    <div id="cabecalho"></div>
+    <main class="mx-auto grid max-w-6xl gap-5 px-4 py-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:px-8 lg:py-10">
+      <div class="space-y-5">
+        <section class="relative overflow-hidden rounded-2xl bg-white p-6 text-center shadow-cartao" aria-label="Seus dados">
+          <span class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-eco-suave"></span>
+          <img src="img/avatar.jpg" alt="Foto de perfil" width="96" height="96" class="relative mx-auto h-24 w-24 rounded-full object-cover ring-4 ring-white" />
+          <form id="form-perfil" class="relative mt-4">
+            <h1 id="nome" class="text-xl font-semibold tracking-tight"></h1>
+            <p id="email" class="mt-1 text-xs text-tinta/60"></p>
+            <div id="campos" class="hidden space-y-2 text-left">
+              <label class="block text-xs font-medium">Nome<input id="campo-nome" required maxlength="60" class="mt-1 w-full rounded-xl border border-eco-suave bg-creme px-3 py-2 text-sm outline-none focus:border-eco" /></label>
+              <label class="block text-xs font-medium">E-mail<input id="campo-email" type="email" required maxlength="80" class="mt-1 w-full rounded-xl border border-eco-suave bg-creme px-3 py-2 text-sm outline-none focus:border-eco" /></label>
+            </div>
+            <p class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-eco-suave px-3 py-1 text-[11px] font-semibold text-eco-escuro"><i data-lucide="badge-check" class="h-3.5 w-3.5"></i>Guardiã Verde • Nível 4</p>
+            <dl class="mt-5 grid grid-cols-2 rounded-xl bg-bege py-3">
+              <div><dd id="total-favoritos" class="text-lg font-semibold"></dd><dt class="text-[11px] text-tinta/60">Pontos favoritos</dt></div>
+              <div><dd id="total-visitas" class="text-lg font-semibold"></dd><dt class="text-[11px] text-tinta/60">Visitas</dt></div>
+            </dl>
+            <button id="botao-editar" type="submit" class="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-eco-escuro px-5 py-3 text-sm font-semibold text-white transition hover:bg-eco"></button>
+          </form>
+        </section>
+
+        <section class="rounded-2xl bg-white p-5 shadow-cartao">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Configurações da conta</h2>
+            <span class="text-[10px] font-semibold uppercase tracking-wide text-tinta/50">Preferências</span>
+          </div>
+          <div class="mt-4 space-y-2.5">
+            <div class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-bege p-3">
+              <span class="grid h-9 w-9 place-items-center rounded-lg bg-eco-suave text-eco-escuro"><i data-lucide="bell" class="h-4 w-4"></i></span>
+              <div><p id="rotulo-notificacoes" class="text-sm font-semibold">Notificações</p><p class="text-[11px] text-tinta/60">Alertas de coleta e metas</p></div>
+              <button type="button" role="switch" data-chave="notificacoes" aria-labelledby="rotulo-notificacoes" class="relative h-6 w-11 rounded-full transition"><span class="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all"></span></button>
+            </div>
+            <div class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-bege p-3">
+              <span class="grid h-9 w-9 place-items-center rounded-lg bg-eco-suave text-eco-escuro"><i data-lucide="map-pin" class="h-4 w-4"></i></span>
+              <div><p id="rotulo-localizacao" class="text-sm font-semibold">Localização</p><p class="text-[11px] text-tinta/60">São Paulo, SP</p></div>
+              <button type="button" role="switch" data-chave="localizacao" aria-labelledby="rotulo-localizacao" class="relative h-6 w-11 rounded-full transition"><span class="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all"></span></button>
+            </div>
+            <a href="reciclagem.html" class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-bege p-3 transition hover:bg-eco-suave">
+              <span class="grid h-9 w-9 place-items-center rounded-lg bg-eco-suave text-eco-escuro"><i data-lucide="recycle" class="h-4 w-4"></i></span>
+              <div><p class="text-sm font-semibold">Preferências de reciclagem</p><p class="text-[11px] text-tinta/60">Plástico, Vidro, Eletrônicos</p></div>
+              <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            </a>
+            <a href="sobre.html" class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-bege p-3 transition hover:bg-eco-suave">
+              <span class="grid h-9 w-9 place-items-center rounded-lg bg-eco-suave text-eco-escuro"><i data-lucide="info" class="h-4 w-4"></i></span>
+              <div><p class="text-sm font-semibold">Sobre o projeto</p><p class="text-[11px] text-tinta/60">Conheça o EcoPoint</p></div>
+              <i data-lucide="chevron-right" class="h-4 w-4"></i>
+            </a>
+            <button id="botao-sair" type="button" class="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl bg-red-50 p-3 text-left transition hover:bg-red-100">
+              <span class="grid h-9 w-9 place-items-center rounded-lg bg-red-100 text-red-700"><i data-lucide="log-out" class="h-4 w-4"></i></span>
+              <span><span class="block text-sm font-semibold text-red-700">Sair</span><span class="block text-[11px] text-red-700/70">Encerrar sessão atual</span></span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="space-y-5">
+        <section class="rounded-2xl bg-white p-5 shadow-cartao lg:p-6">
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-eco">Resumo</p>
+              <h2 class="mt-1 text-lg font-semibold tracking-tight">Pontos favoritos</h2>
+            </div>
+            <a href="favoritos.html" class="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-eco-escuro hover:underline">Ver todos <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></a>
+          </div>
+          <div id="favoritos" class="mt-4 grid gap-3 sm:grid-cols-3"></div>
+        </section>
+
+        <section class="rounded-2xl bg-white p-5 shadow-cartao lg:p-6">
+          <p class="text-[10px] font-semibold uppercase tracking-wide text-eco">Atividade recente</p>
+          <h2 class="mt-1 text-lg font-semibold tracking-tight">Histórico de pontos visitados</h2>
+          <div id="historico" class="mt-4 space-y-2.5"></div>
+        </section>
+      </div>
+    </main>
+    <div id="rodape"></div>
+
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="js/dados.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/perfil.js"></script>
+  </body>
+</html>
