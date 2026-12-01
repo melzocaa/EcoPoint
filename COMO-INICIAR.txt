@@ -1,0 +1,30 @@
+ECОPOINT — INTEGRAÇÃO FRONTEND + BACKEND
+
+LEIA PRIMEIRO: README-INTEGRACAO.md
+
+O projeto está organizado assim:
+- Frontend: pasta src (na raiz do projeto)
+- Backend: pasta backend
+- Android: pasta android
+
+IMPORTANTE: o ZIP não inclui credenciais do Supabase. Você precisa preencher backend/.env com as chaves do seu projeto e configurar VITE_API_URL no .env da raiz.
+
+INICIAR:
+1) Terminal 1:
+   cd backend
+   npm install
+   (copie .env.example para .env e preencha as chaves)
+   npm run dev
+
+2) Terminal 2, na raiz do projeto:
+   npm install
+   (copie .env.example para .env)
+   npm run dev
+
+3) Abra a URL mostrada pelo Vite.
+
+Antes do primeiro uso, execute no Supabase:
+- backend/supabase/schema.sql
+- backend/supabase/seed-pontos.sql
+
+Para Android, configure VITE_API_URL com a URL HTTPS publicada da API e execute npm run sync.

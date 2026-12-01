@@ -59,22 +59,56 @@
 
   EP.rotaUrl = (p) => "https://www.google.com/maps/dir/?api=1&destination=" + p.lat + "," + p.lng;
 
-  /* ---------- Favoritos (guardados neste navegador) ---------- */
+  /* ---------- Favoritos sincronizados com o backend ---------- */
   const CHAVE = "ecopoint:favoritos";
-  EP.favoritos = () => {
+  const lerFavoritos = () => {
     try {
       const lista = JSON.parse(localStorage.getItem(CHAVE));
       return Array.isArray(lista) ? lista.filter((id) => EP.ponto(id)) : [];
     } catch (e) { return []; }
   };
+  const gravarFavoritos = (lista) => {
+    try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch (e) {}
+  };
+  EP.favoritos = () => lerFavoritos();
   EP.ehFavorito = (id) => EP.favoritos().includes(id);
-  EP.alternarFavorito = (id) => {
-    const lista = EP.favoritos();
-    const agora = !lista.includes(id);
-    const nova = agora ? [...lista, id] : lista.filter((f) => f !== id);
-    try { localStorage.setItem(CHAVE, JSON.stringify(nova)); } catch (e) {}
-    EP.aviso(agora ? "Ponto salvo nos favoritos" : "Ponto removido dos favoritos");
-    return agora;
+
+  // Atualiza a cópia local ao abrir o app; a fonte oficial é a tabela pontos_favoritos.
+  EP.sincronizarFavoritos = async () => {
+    if (!EP.apiConfigurada || !EP.sessao?.logado()) return;
+    try {
+      const resposta = await EP.api.get("/api/favoritos");
+      gravarFavoritos((resposta.favoritos || []).map((f) => f.pontoId).filter(Boolean));
+      window.dispatchEvent(new CustomEvent("ecopoint:favoritos-atualizados"));
+    } catch (e) {
+      console.warn("[EcoPoint] Não foi possível sincronizar favoritos:", e.message);
+    }
+  };
+
+  EP.alternarFavorito = async (id) => {
+    if (EP.apiConfigurada && !EP.sessao?.logado()) {
+      const voltar = window.location.pathname.split("/").pop() + window.location.search;
+      window.location.href = "login.html?voltar=" + encodeURIComponent(voltar);
+      return false;
+    }
+    const anterior = lerFavoritos();
+    const adicionar = !anterior.includes(id);
+    const nova = adicionar ? [...anterior, id] : anterior.filter((f) => f !== id);
+    gravarFavoritos(nova); // atualização imediata da interface
+    try {
+      if (EP.apiConfigurada) {
+        if (adicionar) await EP.api.post("/api/favoritos/" + encodeURIComponent(id), {});
+        else await EP.api.delete("/api/favoritos/" + encodeURIComponent(id));
+      }
+      EP.aviso(adicionar ? "Ponto salvo nos favoritos" : "Ponto removido dos favoritos");
+      window.dispatchEvent(new CustomEvent("ecopoint:favoritos-atualizados"));
+      return adicionar;
+    } catch (e) {
+      gravarFavoritos(anterior);
+      EP.aviso(EP.api.mensagem(e));
+      window.dispatchEvent(new CustomEvent("ecopoint:favoritos-atualizados"));
+      return !adicionar;
+    }
   };
 
   /* ---------- Aviso rápido ---------- */
