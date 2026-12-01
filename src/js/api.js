@@ -6,7 +6,7 @@ window.EP = window.EP || {};
    COLOQUE AQUI O LINK DO BACKEND (sem barra no final)
    Exemplo: "https://ecopoint-api.vercel.app"
    ============================================================ */
-const API_URL = "https://backend-ecopoint.vercel.app";
+const API_URL = "https://SEU-BACKEND.vercel.app";
 
 (function () {
   const EP = window.EP;
@@ -14,7 +14,7 @@ const API_URL = "https://backend-ecopoint.vercel.app";
   const CHAVE_CACHE = "ecopoint:cache-pontos";
 
   // Enquanto o link acima não for trocado, o app usa só os dados de exemplo (js/dados.js)
-  EEP.apiConfigurada = /^https?:\/\//.test(API_URL) && !API_URL.includes("SEU-BACKEND");
+  EP.apiConfigurada = /^https?:\/\//.test(API_URL) && !API_URL.includes("SEU-BACKEND");
   EP.API_URL = API_URL.replace(/\/+$/, "");
 
   /* ---------- Chamada genérica ---------- */
