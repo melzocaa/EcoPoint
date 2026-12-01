@@ -6,7 +6,7 @@ window.EP = window.EP || {};
    COLOQUE AQUI O LINK DO BACKEND (sem barra no final)
    Exemplo: "https://ecopoint-api.vercel.app"
    ============================================================ */
-const API_URL = "https://SEU-BACKEND.vercel.app";
+const API_URL = "https://backend-ecopoint.vercel.app/";
 
 (function () {
   const EP = window.EP;
