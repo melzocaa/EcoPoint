@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>EcoPoint — Recicle hoje, preserve o amanhã.</title>
+    <meta name="description" content="Encontre pontos de coleta seletiva perto de você e aprenda a descartar plástico, vidro, papel, metal, eletrônicos e pilhas do jeito certo." />
+    <meta property="og:title" content="EcoPoint — Recicle hoje, preserve o amanhã." />
+    <meta property="og:description" content="Encontre pontos de coleta seletiva perto de você e aprenda a descartar plástico, vidro, papel, metal, eletrônicos e pilhas do jeito certo." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="bg-creme text-tinta antialiased" data-pagina="inicio" data-titulo="Início">
+    <div id="cabecalho"></div>
+    <main>
+      <section class="mx-auto grid max-w-6xl gap-6 px-4 py-5 lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-8 lg:py-16">
+        <div class="order-2 lg:order-1">
+          <p class="inline-flex items-center gap-1.5 rounded-full bg-eco-suave px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-eco-escuro">
+            <i data-lucide="leaf" class="h-3 w-3"></i> Sustentabilidade urbana
+          </p>
+          <h1 class="mt-4 text-3xl font-semibold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.75rem]">
+            Pequenas atitudes transformam o planeta!
+          </h1>
+          <p class="mt-4 max-w-md text-sm leading-relaxed text-tinta/70">
+            Reciclar reduz o impacto ambiental, economiza recursos naturais e fortalece a economia circular da sua
+            comunidade. Encontre pontos de coleta seletiva perto de você e faça a diferença hoje mesmo.
+          </p>
+
+          <form id="form-busca" class="mt-6 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-suave sm:flex-row sm:items-center sm:rounded-full">
+            <label class="flex min-w-0 flex-1 items-center gap-2 px-3 py-2 text-sm">
+              <i data-lucide="search" class="h-4 w-4 shrink-0 text-tinta/50"></i>
+              <span class="sr-only">Buscar endereço ou bairro</span>
+              <input id="campo-busca" type="search" placeholder="Buscar endereço ou bairro..." class="w-full min-w-0 bg-transparent outline-none placeholder:text-tinta/50" />
+            </label>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-eco-escuro px-5 py-3 text-sm font-semibold text-white transition hover:bg-eco">
+              Encontrar Ecopoints <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </form>
+
+          <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-tinta/70">
+            <li class="flex items-center gap-1.5"><i data-lucide="badge-check" class="h-4 w-4 text-eco-escuro"></i><strong id="total-pontos" class="text-tinta"></strong> pontos ativos</li>
+            <li class="flex items-center gap-1.5"><i data-lucide="recycle" class="h-4 w-4 text-eco-escuro"></i><strong class="text-tinta">6</strong> categorias de materiais</li>
+          </ul>
+        </div>
+
+        <div class="relative order-1 lg:order-2">
+          <img src="img/hero.jpg" alt="Jardim urbano com um ponto de coleta seletiva entre árvores e prédios" width="1200" height="800" fetchpriority="high" class="aspect-[4/3] w-full rounded-3xl object-cover shadow-suave" />
+          <div class="absolute bottom-3 left-3 flex max-w-[16rem] items-center gap-3 rounded-2xl bg-white p-3 shadow-suave lg:-bottom-5 lg:-left-5">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-eco-claro text-eco-escuro"><i data-lucide="recycle" class="h-5 w-5"></i></span>
+            <p class="text-xs leading-snug text-tinta/70"><strong class="block text-sm text-tinta">Recicle hoje, preserve o amanhã.</strong>Descarte consciente começa perto de casa.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-bege">
+        <div class="mx-auto max-w-6xl px-4 py-10 lg:px-8 lg:py-16">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wide text-eco">Coleta seletiva</p>
+              <h2 class="mt-1 text-2xl font-semibold tracking-tight lg:text-3xl">Pontos próximos de você</h2>
+            </div>
+            <a href="mapa.html" class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-eco-escuro hover:underline">Ver todos no mapa <i data-lucide="map" class="h-4 w-4"></i></a>
+          </div>
+          <div id="proximos" class="mt-6 grid gap-4 md:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-10 lg:px-8 lg:py-16">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-eco">Guia de reciclagem</p>
+            <h2 class="mt-1 text-2xl font-semibold tracking-tight lg:text-3xl">O que você quer descartar?</h2>
+          </div>
+          <a href="reciclagem.html" class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-eco-escuro hover:underline">Abrir o guia <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </div>
+        <div id="materiais" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"></div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 pb-12 lg:px-8 lg:pb-20">
+        <div class="grid gap-6 rounded-3xl bg-eco-escuro p-6 text-white md:grid-cols-[minmax(0,1fr)_auto] md:items-center lg:p-10">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wide text-eco-claro">Sobre o projeto</p>
+            <h2 class="mt-2 text-2xl font-semibold tracking-tight">Por que o EcoPoint existe?</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/80">
+              Muita gente quer reciclar, mas não sabe onde levar cada material. O EcoPoint reúne os pontos de coleta
+              em um só lugar e explica, de forma simples, como descartar do jeito certo.
+            </p>
+          </div>
+          <a href="sobre.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-eco-claro px-5 py-3 text-sm font-semibold text-eco-escuro transition hover:bg-white">Conhecer o projeto <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        </div>
+      </section>
+    </main>
+    <div id="rodape"></div>
+      <script type="module" src="js/inicio.js"></script>
+  </body>
+</html>

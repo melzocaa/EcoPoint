@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Entrar — EcoPoint</title>
+    <meta name="description" content="Entre ou crie sua conta no EcoPoint para guardar seus dados e seu histórico de descartes." />
+    <meta property="og:title" content="Entrar — EcoPoint" />
+    <meta property="og:description" content="Entre ou crie sua conta no EcoPoint para guardar seus dados e seu histórico de descartes." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="bg-creme text-tinta antialiased" data-pagina="login" data-titulo="Entrar">
+    <div id="cabecalho"></div>
+    <main class="mx-auto max-w-md px-4 py-8 lg:py-14">
+      <section class="rounded-3xl bg-white p-6 shadow-cartao sm:p-8" aria-labelledby="titulo-login">
+        <p class="text-[10px] font-semibold uppercase tracking-wide text-eco">Sua conta</p>
+        <h1 id="titulo-login" class="mt-1 text-xl font-semibold tracking-tight">Entre no EcoPoint</h1>
+        <p id="subtitulo" class="mt-1 text-xs text-tinta/60"></p>
+
+        <div role="tablist" aria-label="Entrar ou criar conta" class="mt-5 grid grid-cols-2 rounded-full bg-bege p-1 text-sm font-semibold">
+          <button id="aba-entrar" type="button" role="tab" class="rounded-full px-4 py-2 transition">Entrar</button>
+          <button id="aba-cadastrar" type="button" role="tab" class="rounded-full px-4 py-2 transition">Criar conta</button>
+        </div>
+
+        <p id="aviso-api" class="mt-4 hidden rounded-xl bg-bege p-3 text-xs leading-relaxed text-tinta/80">
+          O backend ainda não está conectado. Troque o <strong>API_URL</strong> em <code>src/js/api.js</code> para poder entrar.
+          Enquanto isso, o perfil funciona só neste aparelho.
+        </p>
+
+        <form id="form-login" class="mt-5 space-y-3" novalidate>
+          <label id="campo-nome-rotulo" class="block text-xs font-medium">Nome
+            <input id="nome" name="nome" autocomplete="name" maxlength="60" class="mt-1 w-full rounded-xl border border-eco-suave bg-creme px-3 py-2.5 text-sm outline-none focus:border-eco" />
+          </label>
+          <label class="block text-xs font-medium">E-mail
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="80" required class="mt-1 w-full rounded-xl border border-eco-suave bg-creme px-3 py-2.5 text-sm outline-none focus:border-eco" />
+          </label>
+          <label class="block text-xs font-medium">Senha
+            <input id="senha" name="senha" type="password" maxlength="72" required class="mt-1 w-full rounded-xl border border-eco-suave bg-creme px-3 py-2.5 text-sm outline-none focus:border-eco" />
+            <span id="dica-senha" class="mt-1 block text-[11px] font-normal text-tinta/60"></span>
+          </label>
+          <p id="mensagem" role="alert" class="hidden rounded-xl px-3 py-2 text-xs font-medium"></p>
+          <button id="botao-enviar" type="submit" class="flex w-full items-center justify-center gap-2 rounded-full bg-eco-escuro px-5 py-3 text-sm font-semibold text-white transition hover:bg-eco disabled:cursor-not-allowed disabled:opacity-60"></button>
+        </form>
+
+        <p class="mt-5 text-center text-xs text-tinta/60"><a href="index.html" class="font-semibold text-eco-escuro hover:underline">Voltar ao início</a></p>
+      </section>
+    </main>
+    <div id="rodape"></div>
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

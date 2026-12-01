@@ -1,0 +1,8 @@
+{
+  "appId": "com.ecopoint.app",
+  "appName": "EcoPoint",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mapa de Ecopoints — EcoPoint</title>
+    <meta name="description" content="Veja no mapa os pontos de coleta seletiva, pesquise por endereço ou bairro e filtre por tipo de material." />
+    <meta property="og:title" content="Mapa de Ecopoints — EcoPoint" />
+    <meta property="og:description" content="Veja no mapa os pontos de coleta seletiva, pesquise por endereço ou bairro e filtre por tipo de material." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="bg-creme text-tinta antialiased" data-pagina="mapa" data-titulo="Mapa de Ecopoints">
+    <div id="cabecalho"></div>
+    <main class="mx-auto max-w-6xl px-4 py-4 lg:px-8 lg:py-6">
+      <div class="grid grid-cols-1 gap-4 lg:h-[calc(100vh-9rem)] lg:min-h-[600px] lg:grid-cols-[380px_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)]">
+        <section class="min-w-0 rounded-2xl bg-white p-5 shadow-cartao" aria-label="Busca e filtros">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-eco">Localizador</p>
+              <h1 class="mt-1 text-lg font-semibold tracking-tight">Mapa de Ecopoints</h1>
+            </div>
+            <span id="contagem" class="shrink-0 rounded-full bg-eco-suave px-3 py-1 text-[11px] font-semibold text-eco-escuro"></span>
+          </div>
+          <label class="mt-4 flex items-center gap-2 rounded-xl bg-bege px-3 py-2.5 text-sm">
+            <i data-lucide="search" class="h-4 w-4 shrink-0 text-tinta/50"></i>
+            <span class="sr-only">Buscar por endereço ou bairro</span>
+            <input id="campo-busca" type="search" placeholder="Buscar por endereço ou bairro..." class="w-full min-w-0 bg-transparent outline-none placeholder:text-tinta/50" />
+          </label>
+          <div id="filtros" role="group" aria-label="Filtrar por material" class="sem-barra -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"></div>
+        </section>
+
+        <section class="mapa-caixa relative h-[340px] overflow-hidden rounded-2xl shadow-cartao lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto" aria-label="Mapa">
+          <div id="mapa" class="h-full w-full"></div>
+          <button id="botao-local" type="button" aria-label="Usar minha localização" class="absolute right-3 top-3 z-[500] grid h-10 w-10 place-items-center rounded-xl bg-white text-eco-escuro shadow-suave transition hover:bg-eco-suave">
+            <i data-lucide="locate-fixed" class="h-5 w-5"></i>
+          </button>
+          <div class="absolute bottom-6 left-3 z-[500] flex items-center gap-4 rounded-full bg-white px-4 py-2 text-[11px] text-tinta/70 shadow-suave">
+            <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-eco-escuro"></span>Ecopoint</span>
+            <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-eco-claro ring-2 ring-eco-escuro"></span>Sua localização</span>
+          </div>
+        </section>
+
+        <section id="lista" aria-label="Pontos de coleta" class="min-w-0 space-y-3 lg:col-start-1 lg:row-start-2 lg:min-h-0 lg:overflow-y-auto lg:pr-1"></section>
+      </div>
+    </main>
+    <div id="rodape"></div>
+      <script type="module" src="js/mapa.js"></script>
+  </body>
+</html>
