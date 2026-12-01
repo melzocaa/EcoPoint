@@ -1,10 +1,20 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
+import tailwindcss from 'tailwindcss';
+import autoprefixer from 'autoprefixer';
 
 export default defineConfig({
   root: 'src',
   publicDir: '../public',
   base: './',
+  css: {
+    postcss: {
+      plugins: [
+        tailwindcss(resolve(__dirname, 'tailwind.config.js')),
+        autoprefixer(),
+      ],
+    },
+  },
   build: {
     outDir: '../dist',
     emptyOutDir: true,
